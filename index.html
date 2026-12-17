@@ -11,6 +11,27 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>Customs Workbench · 报关工作台</title>
+    <meta name="cw-build" content="mxs55rmk" />
+    <script>
+      // 版本自检：浏览器缓存了旧页面时，自动换成最新构建，避免"改了却看不到"
+      (function () {
+        try {
+          var meta = document.querySelector('meta[name="cw-build"]')
+          if (!meta) return
+          if (sessionStorage.getItem('cw-build-checked')) return
+          sessionStorage.setItem('cw-build-checked', '1')
+          fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.json() })
+            .then(function (v) {
+              if (v && v.build && v.build !== meta.content) {
+                var url = location.pathname + '?v=' + v.build + location.hash
+                location.replace(url)
+              }
+            })
+            .catch(function () {})
+        } catch (e) {}
+      })()
+    </script>
     <script type="module" crossorigin src="./assets/index-BnS6YcIM.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CRmBMHda.css">
   </head>
