@@ -11,22 +11,20 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>Customs Workbench · 报关工作台</title>
-    <meta name="cw-build" content="mxs55rmk" />
+    <meta name="cw-build" content="mxs57snk" />
     <script>
       // 版本自检：浏览器缓存了旧页面时，自动换成最新构建，避免"改了却看不到"
       (function () {
         try {
           var meta = document.querySelector('meta[name="cw-build"]')
           if (!meta) return
-          if (sessionStorage.getItem('cw-build-checked')) return
-          sessionStorage.setItem('cw-build-checked', '1')
           fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
             .then(function (r) { return r.json() })
             .then(function (v) {
-              if (v && v.build && v.build !== meta.content) {
-                var url = location.pathname + '?v=' + v.build + location.hash
-                location.replace(url)
-              }
+              if (!v || !v.build || v.build === meta.content) return
+              // 已经带着这个版本号刷新过就不再重复，避免死循环
+              if (location.search.indexOf('v=' + v.build) > -1) return
+              location.replace(location.pathname + '?v=' + v.build + location.hash)
             })
             .catch(function () {})
         } catch (e) {}
